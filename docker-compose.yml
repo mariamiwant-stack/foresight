@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: predictbot
+      POSTGRES_USER: predictbot
+      POSTGRES_PASSWORD: predictbot
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/postgres_schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U predictbot"]
+      interval: 5s
+      retries: 10
+    ports:
+      - "5432:5432"
+
+  app:
+    build: .
+    environment:
+      PREDICTBOT_DB_URL: postgresql+psycopg://predictbot:predictbot@db:5432/predictbot
+      PREDICTBOT_API_KEY: change-me
+      PREDICTBOT_JWT_SECRET: change-me-too
+      PREDICTBOT_LOG_LEVEL: INFO
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models:/app/models
+      - ./reports:/app/reports
+
+volumes:
+  pgdata:

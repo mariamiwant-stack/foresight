@@ -1,0 +1,42 @@
+# Основная конфигурация PredictBot.
+# Значения можно переопределить переменными окружения PREDICTBOT_*.
+
+app_name: PredictBot
+debug: false
+log_level: INFO
+
+sampling:
+  rate_hz: 100          # частота опроса датчиков, Гц
+  window_seconds: 1.0   # длительность окна расчёта признаков
+  step_seconds: 0.5     # шаг между окнами
+  max_missing_ratio: 0.2
+
+thresholds:
+  warning: 0.65         # вероятность, при которой формируется предупреждение
+  prefailure: 0.85      # вероятность предотказного состояния
+  debounce_windows: 3   # сколько окон подряд должно подтвердить событие
+
+model:
+  path: models/robot_rf.json
+  version: dev
+
+storage:
+  url: sqlite:///./data/predictbot.db
+  echo: false
+  retention_months: 36
+
+api:
+  host: 0.0.0.0
+  port: 8000
+  api_key: change-me
+  jwt_secret: change-me-too
+  token_ttl_minutes: 15
+  rate_limit_per_second: 60
+
+integrations:
+  mqtt_url: mqtt://localhost:1883
+  mqtt_topic_prefix: plant
+  opcua_endpoint: opc.tcp://localhost:4840
+  opcua_policy: Basic256Sha256
+  modbus_host: 127.0.0.1
+  modbus_port: 502

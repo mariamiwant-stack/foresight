@@ -1,0 +1,38 @@
+# Сопоставление тегов OPC UA с каналами PredictBot.
+# Файл читается без перезапуска службы: достаточно перечитать конфигурацию.
+
+source:
+  protocol: opcua
+  endpoint: "opc.tcp://10.20.0.11:4840"
+  security:
+    policy: Basic256Sha256
+    mode: SignAndEncrypt
+  subscription:
+    sampling_ms: 100
+    publishing_ms: 200
+
+tags:
+  - channel: vib_x
+    address: "ns=4;s=Axis1.VibrationX"
+    unit: g
+    scale: 0.0039
+  - channel: vib_y
+    address: "ns=4;s=Axis1.VibrationY"
+    unit: g
+    scale: 0.0039
+  - channel: vib_z
+    address: "ns=4;s=Axis1.VibrationZ"
+    unit: g
+    scale: 0.0039
+  - channel: current
+    address: "ns=4;s=Axis1.ActualCurrent"
+    unit: A
+    scale: 1.0
+  - channel: temp_motor
+    address: "ns=4;s=Axis1.MotorTemperature"
+    unit: degC
+    scale: 1.0
+  - channel: temp_gear
+    address: "ns=4;s=Axis1.GearTemperature"
+    unit: degC
+    scale: 1.0

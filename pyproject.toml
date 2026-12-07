@@ -1,0 +1,33 @@
+[project]
+name = "predictbot"
+version = "1.0.0"
+description = "Интеллектуальная система предиктивного обслуживания промышленных роботов"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "sqlalchemy>=2.0",
+    "pydantic>=2.5",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+postgres = ["psycopg[binary]>=3.1"]
+opcua = ["asyncua>=1.0"]
+mqtt = ["paho-mqtt>=2.0"]
+modbus = ["pymodbus>=3.6"]
+dev = ["pytest>=8.0", "httpx>=0.27"]
+
+[project.scripts]
+predictbot = "predictbot.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

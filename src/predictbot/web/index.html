@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PredictBot — предиктивное обслуживание роботов</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">PB</span>
+    <div>
+      <div class="title">PredictBot</div>
+      <div class="subtitle">Предиктивное обслуживание промышленных роботов</div>
+    </div>
+  </div>
+  <div class="status" id="conn-status">подключение…</div>
+</header>
+
+<main>
+  <section class="kpis" id="kpis">
+    <div class="kpi">
+      <div class="kpi-label">Оборудование под контролем</div>
+      <div class="kpi-value" id="kpi-equipment">—</div>
+      <div class="kpi-note">единиц в системе</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">В штатном режиме</div>
+      <div class="kpi-value ok" id="kpi-normal">—</div>
+      <div class="kpi-note">состояние «норма»</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Предотказ</div>
+      <div class="kpi-value bad" id="kpi-prefailure">—</div>
+      <div class="kpi-note">требуют внимания</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Модель</div>
+      <div class="kpi-value" id="kpi-model">—</div>
+      <div class="kpi-note" id="kpi-accuracy">точность —</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Оборудование</h2>
+      <button class="ghost" id="refresh">Обновить</button>
+    </div>
+    <table class="grid" id="equipment-table">
+      <thead>
+      <tr><th>Код</th><th>Модель</th><th>Цех</th><th>Состояние</th><th>Вероятность</th><th>Ресурс, ч</th><th>Обновлено</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section class="columns">
+    <div class="panel">
+      <div class="panel-head"><h2>Тренд вибрации, ось Z</h2><span class="muted" id="chart-note">—</span></div>
+      <svg id="chart" viewBox="0 0 720 260" preserveAspectRatio="none"></svg>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>Журнал событий</h2></div>
+      <ul class="events" id="events"></ul>
+    </div>
+  </section>
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
